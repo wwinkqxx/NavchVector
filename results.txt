@@ -1,0 +1,13 @@
+Vector v1:
+31.4432 
+
+Vector v2:
+31.4432 
+
+Group sums v1:
+31.4432 
+
+Group sums v2:
+31.4432 
+
+Missing elements:
