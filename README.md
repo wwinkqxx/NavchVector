@@ -1,50 +1,50 @@
 # navchvector
 
-A C++ console application that performs various operations on arrays (vectors) of floating-point numbers. It generates random arrays, processes them, displays the results, and saves the output in both text and JSON formats.
+Консольна програма на C++, яка виконує різні операції над масивами (векторами) чисел з плаваючою комою. Вона генерує випадкові масиви, обробляє їх, відображає результати та зберігає вивід як у текстовому, так і в JSON форматах.
 
-## Features
+## Можливості
 
-- **Array Generation & I/O**: Generates a random vector of doubles (`v1`), writes it to a file (`a.txt`), and can read it back.
-- **Sorting**: Sorts arrays in ascending and descending order.
-- **Grouping**: Calculates the sum of elements in groups of size `n`.
-- **Unique Elements**: Creates a unique vector (`v2`) from `v1` by removing duplicates.
-- **Set Operations**: Finds the missing elements when comparing two vectors.
-- **Metrics**: Calculates total sums of vectors and counts the number of repeating elements that were removed.
-- **Data Export**:
-  - Writes detailed results to `results.txt`.
-  - Serializes results (vectors, sums, and repeat count) to a JSON file (`data.json`) using the `nlohmann::json` library.
-- **Unit Testing**: Thoroughly tested using the Google Test (`gtest`) framework.
+- **Генерація масивів та Введення/Виведення**: Генерує випадковий вектор типу double (`v1`), записує його у файл (`a.txt`) та може зчитувати назад.
+- **Сортування**: Сортує масиви за зростанням та спаданням.
+- **Групування**: Обчислює суму елементів у групах розміром `n`.
+- **Унікальні елементи**: Створює унікальний вектор (`v2`) з `v1` шляхом видалення дублікатів.
+- **Операції над множинами**: Знаходить відсутні елементи під час порівняння двох векторів.
+- **Метрики**: Обчислює загальні суми векторів і рахує кількість повторюваних елементів, які були видалені.
+- **Експорт даних**:
+  - Записує детальні результати у `results.txt`.
+  - Серіалізує результати (вектори, суми та кількість повторів) у файл JSON (`data.json`) за допомогою бібліотеки `nlohmann::json`.
+- **Модульне тестування**: Ретельно протестовано за допомогою фреймворку Google Test (`gtest`).
 
-## Project Structure
+## Структура проекту
 
-- `Source.cpp`: Contains the `main` application entry point that interacts with the user.
-- `Header.h` / `Header.cpp`: Declarations and definitions for the array manipulation routines.
-- `tests/tests.cpp`: Contains the Google Test suite for validating the core logic.
-- `packages/`: Manages external dependencies.
-- `navchvector.sln` / `navchvector.vcxproj`: Visual Studio solution and project files.
+- `Source.cpp`: Містить головну точку входу `main`, яка взаємодіє з користувачем.
+- `Header.h` / `Header.cpp`: Оголошення та визначення функцій для маніпуляцій з масивами.
+- `tests/tests.cpp`: Містить набір тестів Google Test для перевірки основної логіки.
+- `packages/`: Керує зовнішніми залежностями.
+- `navchvector.sln` / `navchvector.vcxproj`: Файли рішення та проекту Visual Studio.
 
-## Dependencies
+## Залежності
 
-- **C++ Standard Library**: Uses `<iostream>`, `<vector>`, `<fstream>`, etc.
-- **nlohmann/json**: A JSON library for Modern C++.
-- **Google Test**: A testing framework for C++ (used in the `tests/` directory).
+- **Стандартна бібліотека C++**: Використовує `<iostream>`, `<vector>`, `<fstream>` тощо.
+- **nlohmann/json**: Бібліотека JSON для сучасного C++.
+- **Google Test**: Фреймворк для тестування C++ (використовується в директорії `tests/`).
 
-## How to Build and Run
+## Як зібрати та запустити
 
-1. Open the solution file `navchvector.sln` in **Visual Studio**.
-2. Make sure the required packages (like `nlohmann.json` and `gtest`) are restored. They should be handled automatically via NuGet package manager as indicated by `packages.config`.
-3. Set `navchvector` as the startup project.
-4. Build the solution (`Ctrl + Shift + B`).
-5. Run the application (`F5` or `Ctrl + F5`).
+1. Відкрийте файл рішення `navchvector.sln` у **Visual Studio**.
+2. Переконайтеся, що необхідні пакунки (такі як `nlohmann.json` та `gtest`) відновлені. Вони повинні оброблятися автоматично через менеджер пакунків NuGet, як зазначено у `packages.config`.
+3. Встановіть `navchvector` як початковий проект (startup project).
+4. Зберіть рішення (`Ctrl + Shift + B`).
+5. Запустіть програму (`F5` або `Ctrl + F5`).
 
-## Usage
+## Використання
 
-When you run the application, it will prompt you for:
-1. **Size**: The size of the initial random array to generate.
-2. **Group size**: The number of elements (`n`) to group together for partial sums.
+Коли ви запускаєте програму, вона запросить:
+1. **Розмір (Size)**: Розмір початкового випадкового масиву для генерації.
+2. **Розмір групи (Group size)**: Кількість елементів (`n`), які потрібно згрупувати для обчислення часткових сум.
 
-The output will be displayed in the console as well as written to `a.txt`, `results.txt`, and `data.json` in the working directory.
+Виведення буде відображено в консолі, а також записано у файли `a.txt`, `results.txt` та `data.json` у робочій директорії.
 
-## Testing
+## Тестування
 
-Unit tests are included in the `tests/tests.cpp` file. To run the tests, you likely need a separate Google Test target or you can observe the test results via Visual Studio's Test Explorer if it is configured correctly.
+Модульні тести знаходяться у файлі `tests/tests.cpp`. Для запуску тестів, ймовірно, знадобиться окрема ціль Google Test або ви можете переглянути результати тестів через Test Explorer у Visual Studio, якщо він налаштований правильно.
